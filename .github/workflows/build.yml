@@ -1,0 +1,35 @@
+name: Build rootless DEB
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang make perl git ldid
+
+      - name: Install Theos and iOS SDKs
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$GITHUB_WORKSPACE/theos"
+          git clone https://github.com/theos/sdks.git "$GITHUB_WORKSPACE/theos/sdks"
+          echo "THEOS=$GITHUB_WORKSPACE/theos" >> "$GITHUB_ENV"
+
+      - name: Build package
+        run: |
+          make package
+
+      - name: Upload DEB
+        uses: actions/upload-artifact@v4
+        with:
+          name: TikTok-iPhone-UI-rootless-deb
+          path: packages/*.deb
+          if-no-files-found: error
