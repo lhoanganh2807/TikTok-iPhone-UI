@@ -1,0 +1,9 @@
+Package: com.lhoanganh.tiktok-iphone-ui
+Name: TikTok iPhone UI
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Diagnostic foundation for forcing TikTok's full interface into an iPhone-style layout on iPad.
+Maintainer: lhoanganh2807
+Author: lhoanganh2807
+Section: Tweaks
+Depends: firmware (>= 15.0)
